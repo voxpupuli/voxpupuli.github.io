@@ -6,7 +6,7 @@ summary: Guidance for reviewing a pull request and criteria for merging.
 ---
 
 There are a few things that can be checked if you review a pull request against
-one of our modules:
+one of our modules. See also the [module best practices](/docs/module_best_practices/).
 
 * Does the email address used in the commits match the github email address? (This will let github display the contributor's avatar next to the commit)
 * Is this a bugfix, modulesync, breaking change, enhancement, docs update? Label it with `bug`, `modulesync`, `backwards-incompatible`, `enhancement`, `docs`
@@ -21,7 +21,7 @@ one of our modules:
 * Are facts used? They should only be accessed via `$facts[]` or [fact()](https://github.com/puppetlabs/puppetlabs-stdlib/blob/master/REFERENCE.md#fact) function from stdlib, but not topscope variables
 * In the majority of cases, variables shouldn't be accessed via topscope: $::modulename::$param. Instead do: $modulename::$param
 * Are datatypes from stdlib used? Ensure that lowest supported stdlib version is 4.18.0 (This is the first version that supports Puppet 5). Check if a newer version introduced the used datatype
-* Are hiera yaml files added for data-in-modules? Ensure that the data is compatible with [hiera 5](https://puppet.com/docs/puppet/5.3/hiera_migrate.html#use-cases-for-upgrading-to-hiera-5). Static data that is equal across every supported operating system must stay in the init.pp, it shouldn't be moved to a common.yaml due to [puppet-strings issue #250](https://github.com/puppetlabs/puppet-strings/issues/250).
+* Are hiera yaml files added for data-in-modules? Ensure that the data is compatible with [hiera 5](https://puppet.com/docs/puppet/5.3/hiera_migrate.html#use-cases-for-upgrading-to-hiera-5). Since [openvox-strings](https://github.com/voxpupuli/openvox-strings) 7.0, defaults in `data/common.yaml` are documented, so static data can live there too.
 * Are there new parameters with datatype Hash or Array? If possible, they should default to empty `Hash` or `Array` instead of `undef`. You can also enforce the datastructure like `Array[String[1]]` (that's recommended if possible)
 * Is the new datatype quite complex (like `Hash[String[1], Hash[String[1], Array[Any]]]`? Create a custom datatype for it.
 * Are there new parameters with datatype Boolean? The default value is a tricky decision which needs careful reviewing. Sometimes a True/False is the better approach, sometimes `undef`
