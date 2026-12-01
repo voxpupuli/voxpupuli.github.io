@@ -5,6 +5,8 @@ require 'jekyll'
 require 'open3'
 require 'json'
 require 'date'
+require 'rss'
+require 'kramdown'
 
 require 'rubocop/rake_task'
 task default: :test
@@ -42,21 +44,39 @@ desc 'Build security advisories table'
 task :advisories do
   notify 'Retrieving GitHub advisories via API'
 
-  File.open('security/index.md', 'a') do |file|
-    file.puts
-    file.puts '## Security Advisories'
-    file.puts
-    file.puts '| Date | CVE ID | Severity | Scores | |'
-    file.puts '|------|--------|----------|--------|-|'
+  rss = RSS::Maker.make('2.0') do |feed|
+    # Required channel fields
+    feed.channel.author = 'Vox Pupuli Security Team'
+    feed.channel.updated = Time.now.to_s
+    feed.channel.title = 'Vox Pupuli Security Advisories'
+    feed.channel.description = 'Feed of all Vox Pupuli and OpenVox Project security advisories.'
+    feed.channel.link = 'https://voxpupuli.org/security/'
+    feed.channel.categories.new_category do |category|
+      category.content = 'Severity'
+    end
 
-    advisories('openvoxproject', ENV['OPENVOX_ADV_TOKEN']).each do |advisory|
-      file.puts md_advisory_row(advisory)
+    File.open('security/index.md', 'a') do |file|
+      file.puts
+      file.puts '## Security Advisories [<i class="fas fa-rss" aria-hidden="true"></i>](/security/rss.xml)'
+      file.puts
+      file.puts '| Date | CVE ID | Severity | Scores | |'
+      file.puts '|------|--------|----------|--------|-|'
+
+      advisories('openvoxproject', ENV['OPENVOX_ADV_TOKEN']).each do |advisory|
+        file.puts md_advisory_row(advisory)
+        rss_advisory_row(feed, advisory)
+      end
+
+      advisories('voxpupuli', ENV['VOXPUPULI_ADV_TOKEN']).each do |advisory|
+        file.puts md_advisory_row(advisory)
+        rss_advisory_row(feed, advisory)
+      end
+
+      file.puts '{: .table .text-nowrap .table-sm .small}'
     end
-    advisories('voxpupuli', ENV['VOXPUPULI_ADV_TOKEN']).each do |advisory|
-      file.puts md_advisory_row(advisory)
-    end
-    file.puts '{: .table .text-nowrap .table-sm .small}'
   end
+
+  File.write('security/rss.xml', rss.to_s)
 end
 
 def advisories(org, token = nil, state = 'published')
@@ -76,12 +96,28 @@ end
 
 def md_advisory_row(advisory)
   date     = Date.parse(advisory['published_at']).strftime('%Y-%m-%d')
-  cve      = advisory['cve_id']
+  cve      = advisory['cve_id'] || 'CVE-Pending'
   severity = advisory['severity']
   scores   = advisory['cvss_severities'].values.map { |elem| elem['score'] }.compact.join '/'
   infolink = "[#{advisory['summary']}](#{advisory['html_url']})"
 
   "| #{date} | #{cve} | #{severity} | #{scores} | #{infolink} |"
+end
+
+def rss_advisory_row(feed, advisory)
+  feed.items.new_item do |item|
+    cve    = advisory['cve_id'] || 'CVE-Pending'
+    scores = advisory['cvss_severities'].values.map { |elem| elem['score'] }.compact.join '/'
+
+    item.link        = advisory['html_url']
+    item.title       = "#{cve} (#{scores}): #{advisory['summary']}"
+    item.description = Kramdown::Document.new(advisory['description']).to_html
+    item.updated     = advisory['published_at']
+
+    item.categories.new_category do |category|
+      category.content = advisory['severity']
+    end
+  end
 end
 
 def notify(message)

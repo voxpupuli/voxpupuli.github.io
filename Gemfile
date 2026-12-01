@@ -10,6 +10,7 @@ gem 'colorize'
 gem 'github-pages', versions['github-pages']
 gem 'html-proofer'
 gem 'rake'
+gem 'rss'
 gem 'rubocop', '~> 1.31'
 gem 'rubocop-rake'
 
