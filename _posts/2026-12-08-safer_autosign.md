@@ -77,20 +77,7 @@ Run the generator with the `--quiet` flag and redirect the output directly to `/
 As long as the JWT secret matches, your tokens will validate.
 {: .alert .alert-info }
 
-### Pre-shared keys
-
-If generating tokens during provisioning is unwieldy and your security stance allows for it, then you can configure pre-shared keys as `challengePassword` entries for the CSR.
-Add a config block into `/etc/autosign.conf` listing each token.
-
-``` yaml
-password_list:
-  password: "hunter2"
-  password: "CPE1704TKS"
-```
-
-If you use pre-shared keys, please remember to delete the `csr_attributes.yaml` file on the agent after it generates the CSR.
-Otherwise, every node has the plain-text key allowing new CSRs to be autosigned, reducing your security profile to "weakest link" again.
-{: .alert .alert-warning }
+> *EDIT: Removed a section describing pre-shared keys as it looks like this feature may not currently be functional.*
 
 ## More information
 
