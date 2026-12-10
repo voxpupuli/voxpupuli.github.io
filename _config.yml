@@ -23,8 +23,6 @@ collections:
     output: true
   sponsors:
     output: false
-  support:
-    output: false
 
 defaults:
     -
@@ -49,7 +47,7 @@ navigation:
         url: /projects/
         icon: fas fa-signs-post
       - title: OpenVox
-        url: /openvox/
+        url: https://openvoxproject.org
         icon: fas fa-meteor
       - title: Plugins
         url: /plugins/
@@ -96,27 +94,6 @@ footer:
     url: /security/
   - title:  Dual license (CC BY-SA 4.0 + Apache 2.0)
     url: /license/
-
-subsections:
-  openvox:
-    - title: Quickstart
-      url: /openvox/quickstart/
-      icon: fas fa-hourglass-start
-    - title: Documentation
-      url: https://docs.openvoxproject.org
-      icon: fas fa-book
-    - title: Install
-      url: /openvox/install/
-      icon: fas fa-download
-    - title: Standards
-      url: /openvox/standards/
-      icon: fas fa-users-rays
-    - title: Support
-      url: /openvox/support/
-      icon: fas fa-headset
-    - title: VPAT
-      url: /openvox/vpat/
-      icon: fas fa-landmark
 
 exclude: ["Gemfile", "Gemfile.lock", "LICENSE", "README.md", "CNAME", "vendor"]
 

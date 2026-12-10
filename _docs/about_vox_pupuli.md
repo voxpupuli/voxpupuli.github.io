@@ -42,4 +42,4 @@ In 2026, [we elected](https://voxpupuli.org/blog/2026/03/29/pmc-elections-2026-v
 
 We got so many sponsors and partners that we had to move them to dedicated pages!
 Checkout our [sponsors page](https://voxpupuli.org/sponsoring/) to see who supports us and how you can support us!
-Need help with OpenVox, Puppet, Foreman, Choria or want to offer commercial support? Check the [list of partners](https://voxpupuli.org/openvox/support/) around the globe!
+Need help with OpenVox, Puppet, Foreman, Choria or want to offer commercial support? Check the [list of partners](https://openvoxproject.org/get-support.html) around the globe!
