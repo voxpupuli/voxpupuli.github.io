@@ -1,7 +1,6 @@
 ---
 layout: page
 title: Puppet™️ Standards Steering Committee
-subsection: openvox
 ---
 
 <img class="float-end w-33 mx-5 img-thumbnail shadow-lg" src="/static/images/openvox/fox-cubs.jpg" />
