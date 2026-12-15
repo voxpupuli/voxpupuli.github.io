@@ -174,6 +174,10 @@ vox-card p + p {
   font-size: 16px;
   line-height: 1.7;
   color: var(--vox-color-text-1);
+  /* A bare URL in running text is one unbreakable word; without this it
+     runs off the side of a phone screen and makes the page scroll
+     sideways. */
+  overflow-wrap: break-word;
 }
 
 /* Running text and code keep a readable measure (code scrolls inside
@@ -388,6 +392,10 @@ vox-card p + p {
   background-color: var(--vox-color-info-soft);
 }
 
+.alert > :first-child {
+  margin-top: 0;
+}
+
 .alert > :last-child {
   margin-bottom: 0;
 }
@@ -519,10 +527,14 @@ vox-card p + p {
 .gap-2 { gap: var(--vox-space-2); }
 .mt-auto { margin-top: auto; }
 .mx-auto { margin-inline: auto; }
+.ms-3 { margin-inline-start: var(--vox-space-4); }
 .h-100 { height: 100%; }
-.w-25 { width: 25%; }
-.w-33 { width: 33%; }
-.w-50 { width: 50%; }
+/* Bootstrap marks its sizing utilities !important, and content relies on
+   that: `class="callout w-25"` expects w-25 to beat .callout's own
+   width. Keep the same priority here. */
+.w-25 { width: 25% !important; }
+.w-33 { width: 33% !important; }
+.w-50 { width: 50% !important; }
 .fw-semibold { font-weight: 600; }
 .fst-italic { font-style: italic; }
 .text-center { text-align: center; }
@@ -584,6 +596,17 @@ div.mermaid {
   font-style: italic;
 }
 
+/* A quarter-width box floated beside the text is unreadable on a phone.
+   Below 48rem the callout takes a full row of its own instead.
+   !important only so it can override the w-* utilities above. */
+@media (max-width: 48rem) {
+  .callout {
+    float: none;
+    width: auto !important;
+    margin-inline-start: 0;
+  }
+}
+
 .callout img {
   width: 100%;
 }
@@ -597,4 +620,107 @@ div.mermaid {
   border-spacing: 0.25em 0;
   border-collapse: separate;
   border-radius: 1em;
+}
+
+/* VoxConf event pages (voxconf/2025.md, voxconf/2026.md): the fox photo
+   with the event's key facts on a card at its bottom edge. */
+.event-banner {
+  display: grid;
+  place-items: end center;
+  /* The photo's own proportions, so none of it is cropped. The height
+     cap keeps the banner from filling a whole laptop screen; because of
+     the aspect ratio it narrows the banner rather than cropping it. */
+  aspect-ratio: 1274 / 684;
+  max-height: 34rem;
+  box-sizing: border-box;
+  margin-bottom: var(--vox-space-8);
+  padding: var(--vox-space-6);
+  border-radius: var(--vox-radius-lg);
+  background: url('../images/blue-skies.jpg') center / cover no-repeat;
+  /* Clips the photo and, on a phone, the card below it to the corners. */
+  overflow: hidden;
+}
+
+/* The card uses the theme's raised surface, not a fixed white, so its
+   text and links stay readable over the photo in both themes. */
+.event-facts {
+  max-width: 28rem;
+  padding: var(--vox-space-4) var(--vox-space-6);
+  border-radius: var(--vox-radius-lg);
+  background-color: var(--vox-color-bg-elv);
+  box-shadow: var(--vox-shadow-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.prose .event-facts-lead {
+  margin: 0 0 var(--vox-space-3);
+  font-weight: 600;
+}
+
+.event-facts dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--vox-space-2) var(--vox-space-4);
+  margin: 0;
+}
+
+.event-facts dt {
+  font-weight: 600;
+}
+
+.event-facts dd {
+  margin: 0;
+}
+
+/* On a phone the card would cover the whole photo, so stack them: the
+   photo on top at its full proportions, the facts underneath. */
+@media (max-width: 48rem) {
+  .event-banner {
+    display: block;
+    aspect-ratio: auto;
+    max-height: none;
+    /* Percentage padding is measured against the element's width, so
+       this reserves exactly the photo's height above the card. */
+    padding: calc(100% * 684 / 1274) 0 0;
+    background-size: 100% auto;
+    background-position: top;
+    border: 1px solid var(--vox-color-divider);
+  }
+
+  .event-facts {
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* A row of sponsor logos. They are drawn for a white page, so each sits
+   on a white tile in both themes rather than on the page background. */
+.logo-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vox-space-4);
+  margin-block: var(--vox-space-4);
+}
+
+.logo-wall img {
+  box-sizing: border-box;
+  width: min(18rem, 100%);
+  height: 9rem;
+  padding: var(--vox-space-4);
+  object-fit: contain;
+  border: 1px solid var(--vox-color-divider);
+  border-radius: var(--vox-radius-lg);
+  background-color: #fff;
+}
+
+/* The VoxConf index banner (static/images/voxconf.png) is a transparent
+   PNG whose wordmark is drawn in near-black, which disappears against
+   the dark theme's page. Give it the light theme's page color as a
+   backdrop: invisible in light mode, a light card in dark mode. A fixed
+   color on purpose, since a theme token would turn dark with the page. */
+.prose img.bg-image {
+  border-radius: var(--vox-radius-lg);
+  background-color: #f5faf9;
 }

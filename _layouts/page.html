@@ -3,7 +3,8 @@ layout: default
 ---
 
 <header class="page-head">
-  <h1>{{ page.title }}</h1>
+  {% comment %} A page may leave its title empty (the VoxConf index shows a banner image instead); do not emit an empty heading for it. {% endcomment %}
+  {% if page.title and page.title != '' %}<h1>{{ page.title }}</h1>{% endif %}
   {% include edit_button.html %}
 </header>
 {{ content }}
