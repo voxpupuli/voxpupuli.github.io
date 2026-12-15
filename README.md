@@ -7,6 +7,8 @@ what this is all about.
 
 - [Table of Contents](#table-of-contents)
 - [Building this site](#building-this-site)
+- [Styling](#styling)
+  - [Updating VoxBlocks](#updating-voxblocks)
 - [Puppet Plugins](#puppet-plugins)
   - [Tool definition format](#tool-definition-format)
     - [Tool Schema](#tool-schema)
@@ -26,6 +28,45 @@ You can also use the rake tasks defined in the `Rakefile`:
 * `build`: `jekyll build`
 * `validate`: uses html-proofer to check the generated site
 * `clean`: removes the `./_site` directory Jekyll generated
+
+## Styling
+
+The header, footer, home page and theme come from
+[VoxBlocks](https://openvoxproject.github.io/voxblocks/), the web component
+library that [openvoxproject.org](https://openvoxproject.org) is built on.
+It is loaded from a CDN in `_includes/head.html`, so there is no Node build
+step: Jekyll alone builds the site.
+
+* The top bar links are the `header` list in `_config.yml`. The footer
+  columns are the groups under `navigation`.
+* Site styles live in `static/css/site.css`. They use the `--vox-*` custom
+  properties that VoxBlocks provides, which is what keeps the light and dark
+  themes working. Avoid hardcoded colors.
+* The "Legacy" section of `site.css` restyles the Bootstrap class names that
+  older posts and pages still carry. Bootstrap itself is no longer loaded.
+  For new content, prefer VoxBlocks components such as `<vox-callout>`,
+  `<vox-badge>`, `<vox-card>` and `<vox-grid>`.
+
+### Updating VoxBlocks
+
+The VoxBlocks version is pinned in `_includes/head.html`, with a
+[Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity)
+hash for the stylesheet and one for the script. Dependabot does not see
+these, so updating is a manual step:
+
+1. Change the version number in both URLs.
+2. Compute the new hash for each file and replace the matching `integrity`
+   value:
+
+   ```console
+   curl -sL https://cdn.jsdelivr.net/npm/@openvoxproject/voxblocks@VERSION/dist/cdn/voxblocks.css | openssl dgst -sha384 -binary | openssl base64 -A
+   curl -sL https://cdn.jsdelivr.net/npm/@openvoxproject/voxblocks@VERSION/dist/cdn/voxblocks.js | openssl dgst -sha384 -binary | openssl base64 -A
+   ```
+
+   Prefix each result with `sha384-`.
+3. Build the site and load a page. If a hash is wrong the browser refuses
+   the file, reports it in the console, and the header and footer do not
+   render.
 
 ## Puppet Plugins
 

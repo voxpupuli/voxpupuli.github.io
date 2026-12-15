@@ -16,9 +16,6 @@
       {% unless page.url == '/' %}
         {% include breadcrumbs.html %}
       {% endunless %}
-      {% if page.subsection %}
-        {% include subsection.html %}
-      {% endif %}
 
       {{ content }}
     </main>

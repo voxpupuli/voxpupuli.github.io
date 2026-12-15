@@ -392,6 +392,14 @@ vox-card p + p {
   background-color: var(--vox-color-info-soft);
 }
 
+/* An alert written as a <div> is not covered by the text measure in the
+   Prose section, and would stretch across the whole page beside 48rem
+   paragraphs. */
+.prose .alert {
+  box-sizing: border-box;
+  max-width: 48rem;
+}
+
 .alert > :first-child {
   margin-top: 0;
 }
@@ -445,6 +453,16 @@ vox-card p + p {
   overflow: hidden;
 }
 
+/* A card on its own in a post lines up with the text column. Cards laid
+   out in a .row grid fill their cell instead. */
+.prose .card {
+  max-width: 48rem;
+}
+
+.prose .row .card {
+  max-width: none;
+}
+
 .card-header {
   padding: var(--vox-space-3) var(--vox-space-4);
   border-bottom: 1px solid var(--vox-color-divider);
@@ -459,6 +477,42 @@ vox-card p + p {
 
 .card-body > :last-child {
   margin-bottom: 0;
+}
+
+/* The release posts use a <ul class="card-body"> of badges. Undo the
+   list styling that .prose gives every list: no bullets, no indent, no
+   gap between items (the flex gap already spaces them). */
+.prose ul.card-body {
+  max-width: none;
+  margin: 0;
+  padding: var(--vox-space-4);
+  list-style: none;
+}
+
+.prose ul.card-body > li {
+  margin: 0;
+}
+
+/* Bootstrap 3 panel and list-group names, still used by the plugins
+   page's table of contents. */
+.panel-body {
+  padding: var(--vox-space-2) var(--vox-space-4);
+}
+
+.prose .list-group {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .list-group-item {
+  margin: 0;
+  padding-block: var(--vox-space-2);
+}
+
+.prose .list-group-item + .list-group-item {
+  border-top: 1px solid var(--vox-color-divider);
 }
 
 .prose .card-title {
@@ -528,6 +582,14 @@ vox-card p + p {
 .mt-auto { margin-top: auto; }
 .mx-auto { margin-inline: auto; }
 .ms-3 { margin-inline-start: var(--vox-space-4); }
+.mx-5 { margin-inline: calc(var(--vox-space-8) * 1.5); }
+.mb-3 { margin-bottom: var(--vox-space-4); }
+.float-start { float: inline-start; }
+.float-end { float: inline-end; }
+.text-nowrap { white-space: nowrap; }
+.small { font-size: 0.875em; }
+.shadow-sm { box-shadow: var(--vox-shadow-1); }
+.shadow-lg { box-shadow: var(--vox-shadow-2); }
 .h-100 { height: 100%; }
 /* Bootstrap marks its sizing utilities !important, and content relies on
    that: `class="callout w-25"` expects w-25 to beat .callout's own
@@ -538,6 +600,13 @@ vox-card p + p {
 .fw-semibold { font-weight: 600; }
 .fst-italic { font-style: italic; }
 .text-center { text-align: center; }
+
+.img-thumbnail {
+  padding: var(--vox-space-1);
+  border: 1px solid var(--vox-color-divider);
+  border-radius: var(--vox-radius-md);
+  background-color: var(--vox-color-bg-elv);
+}
 
 .table-striped tbody tr:nth-child(odd) {
   background-color: var(--vox-color-bg-soft);
@@ -573,11 +642,6 @@ ul.docs-index li {
 ul.docs-index li:hover {
   border-color: var(--vox-color-border);
   background-color: var(--vox-color-bg-elv);
-}
-
-.support-standard .card,
-.support-standard .card .btn {
-  font-size: small;
 }
 
 /* Mermaid draws dark lines and text, so its canvas stays white in both

@@ -1,5 +1,0 @@
-<vox-subnav>
-{% for link in site.subsections[page.subsection] %}
-  <a href="{{ link.url }}"{% if page.url contains link.url %} aria-current="page"{% endif %} data-proofer-ignore>{{ link.title }}</a>
-{% endfor %}
-</vox-subnav>
