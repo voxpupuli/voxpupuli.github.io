@@ -46,6 +46,19 @@ step: Jekyll alone builds the site.
   older posts and pages still carry. Bootstrap itself is no longer loaded.
   For new content, prefer VoxBlocks components such as `<vox-callout>`,
   `<vox-badge>`, `<vox-card>` and `<vox-grid>`.
+* The components only draw themselves once JavaScript has run, and several
+  take their heading or link target as an attribute. So that the site still
+  reads and links still work with scripts off, give such a component a
+  `<noscript>` copy of that heading or link as an ordinary element:
+
+  ```html
+  <vox-button href="/connect/">Connect with us</vox-button>
+  <noscript><a class="btn" href="/connect/">Connect with us</a></noscript>
+  ```
+
+  `index.html` has an example for each component it uses.
+  `static/css/noscript.css` holds the styles for that case and is loaded
+  only when scripts are off.
 
 ### Updating VoxBlocks
 

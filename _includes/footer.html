@@ -1,6 +1,8 @@
 <vox-footer>
   {% for group in site.navigation %}
   <vox-footer-column heading="{{ group.title }}">
+    {%- comment -%} The column heading, for when scripts are off. {%- endcomment -%}
+    <noscript><h3>{{ group.title }}</h3></noscript>
     {% for link in group.entries %}
       {% if link.url contains '://' %}
       <a href="{{ link.url }}" target="_blank" rel="noopener" data-proofer-ignore>{{ link.title }} <vox-icon name="external-link" size="sm" label="(opens in a new tab)"></vox-icon></a>

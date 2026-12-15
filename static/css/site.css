@@ -58,8 +58,8 @@ html {
 /* Custom elements are plain unknown tags until the VoxBlocks module has
    loaded, and their slotted content would show unstyled for a moment.
    Hide anything not yet defined; `visibility` (not `display`) so the
-   page does not jump more than it must once they upgrade. A <noscript>
-   rule in head.html undoes this when scripts are off. */
+   page does not jump more than it must once they upgrade. noscript.css
+   undoes this when scripts are off. */
 :not(:defined) {
   visibility: hidden;
 }

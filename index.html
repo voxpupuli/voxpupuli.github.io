@@ -2,7 +2,22 @@
 layout: default
 body_class: home
 ---
+{% comment %}
+  The vox-* components take their headings and link targets as attributes
+  and only draw them once JavaScript has run. Each one below therefore
+  carries a <noscript> copy of that heading or link as an ordinary
+  element, so the page still reads and every link still works with
+  scripts off. Browsers with scripts on never render <noscript> content.
+  The styles for that case are in static/css/noscript.css.
+
+  The two counts are updated by hand; change them here.
+{% endcomment %}
+{% assign repositories = 465 %}
+{% assign collaborators = 254 %}
+{% assign issues = 'https://github.com/search?q=is%3Aopen+org%3Avoxpupuli&type=issues&s=created&o=' %}
+{% assign pulls = 'https://github.com/search?q=is%3Aopen+is%3Apr+org%3Avoxpupuli+archived%3Afalse&type=pullrequests&s=created&o=' %}
 <vox-hero eyebrow="Open source collective" heading="Puppet modules and tooling, maintained together.">
+  <noscript><h1>Puppet modules and tooling, maintained together.</h1></noscript>
   <p>
     Vox Pupuli is a collective of Puppet module, tooling and documentation
     maintainers working together for the greater good. We work under a
@@ -11,18 +26,27 @@ body_class: home
   <div slot="actions">
     <vox-button href="/contributing/" variant="brand" class="vox-m-right-sm">Get involved</vox-button>
     <vox-button href="/projects/" variant="alt">Browse projects</vox-button>
+    <noscript>
+      <a class="btn btn-primary" href="/contributing/">Get involved</a>
+      <a class="btn" href="/projects/">Browse projects</a>
+    </noscript>
   </div>
 </vox-hero>
 
 <section class="section home-stats" aria-label="Vox Pupuli in numbers">
-  <vox-stat id="repository-count" value="465" label="repositories"></vox-stat>
-  <vox-stat id="members-count" value="254" label="collaborators"></vox-stat>
+  <vox-stat id="repository-count" value="{{ repositories }}" label="repositories">
+    <noscript><strong>{{ repositories }}</strong> repositories</noscript>
+  </vox-stat>
+  <vox-stat id="members-count" value="{{ collaborators }}" label="collaborators">
+    <noscript><strong>{{ collaborators }}</strong> collaborators</noscript>
+  </vox-stat>
 </section>
 
 <section class="section">
   <vox-grid cols="3" min="260px" gap="lg">
     <vox-card heading="Rationale">
       <vox-icon slot="icon" name="community"></vox-icon>
+      <noscript><h3>Rationale</h3></noscript>
       <p>We are a collective of Puppet module, tooling and documentation authors
       all working together to ensure continued development on the code we
       maintain.</p>
@@ -34,6 +58,7 @@ body_class: home
     </vox-card>
     <vox-card heading="Modules">
       <vox-icon slot="icon" name="module"></vox-icon>
+      <noscript><h3>Modules</h3></noscript>
       <p>One of the benefits we hope to achieve is that by a shared ownership of
       modules we no longer end up in situations where the original maintainer
       has moved on and a forest of disparate forks try to fill the void.</p>
@@ -43,6 +68,7 @@ body_class: home
     </vox-card>
     <vox-card heading="OpenVox" href="https://openvoxproject.org" target="_blank">
       <vox-icon slot="icon" name="fork"></vox-icon>
+      <noscript><h3><a href="https://openvoxproject.org" target="_blank" rel="noopener">OpenVox</a></h3></noscript>
       <p>OpenVox is the community-maintained open source implementation of
       Puppet, forked and kept open by Vox Pupuli.</p>
       <p>It has its own home at openvoxproject.org, with the products,
@@ -57,6 +83,7 @@ body_class: home
     <vox-record-list>
       {% for post in site.posts limit:5 %}
       <vox-record-list-item heading="{{ post.title | escape }}" href="{{ post.url | relative_url }}" link-label="Read {heading}">
+        <noscript><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></noscript>
         <vox-datum name="Published"><vox-icon slot="icon" name="calendar" size="sm"></vox-icon>{{ post.date | date: "%Y-%m-%d" }}</vox-datum>
         {% if post.github_username %}
         <vox-datum name="Author"><vox-icon slot="icon" name="person" size="sm"></vox-icon>{{ post.github_username }}</vox-datum>
@@ -64,21 +91,25 @@ body_class: home
       </vox-record-list-item>
       {% endfor %}
     </vox-record-list>
-    <p class="section-more"><vox-cta href="/blog/">All posts</vox-cta></p>
+    <p class="section-more"><vox-cta href="/blog/">All posts</vox-cta><noscript><a href="/blog/">All posts</a></noscript></p>
   </div>
   <div>
     <h2 class="section-heading">Where help is needed</h2>
     <vox-link-hub>
-      <vox-link-hub-item heading="Oldest open issues" target="_blank" href="https://github.com/search?q=is%3Aopen+org%3Avoxpupuli&type=issues&s=created&o=asc">
+      <vox-link-hub-item heading="Oldest open issues" target="_blank" href="{{ issues }}asc">
+        <noscript><a href="{{ issues }}asc" target="_blank" rel="noopener">Oldest open issues</a></noscript>
         The ones that have waited longest for an answer.
       </vox-link-hub-item>
-      <vox-link-hub-item heading="Newest open issues" target="_blank" href="https://github.com/search?q=is%3Aopen+org%3Avoxpupuli&type=issues&s=created&o=desc">
+      <vox-link-hub-item heading="Newest open issues" target="_blank" href="{{ issues }}desc">
+        <noscript><a href="{{ issues }}desc" target="_blank" rel="noopener">Newest open issues</a></noscript>
         What people ran into most recently.
       </vox-link-hub-item>
-      <vox-link-hub-item heading="Oldest open pull requests" target="_blank" href="https://github.com/search?q=is%3Aopen+is%3Apr+org%3Avoxpupuli+archived%3Afalse&type=pullrequests&s=created&o=asc">
+      <vox-link-hub-item heading="Oldest open pull requests" target="_blank" href="{{ pulls }}asc">
+        <noscript><a href="{{ pulls }}asc" target="_blank" rel="noopener">Oldest open pull requests</a></noscript>
         Work that needs a review or a rebase to get merged.
       </vox-link-hub-item>
-      <vox-link-hub-item heading="Newest open pull requests" target="_blank" href="https://github.com/search?q=is%3Aopen+is%3Apr+org%3Avoxpupuli+archived%3Afalse&type=pullrequests&s=created&o=desc">
+      <vox-link-hub-item heading="Newest open pull requests" target="_blank" href="{{ pulls }}desc">
+        <noscript><a href="{{ pulls }}desc" target="_blank" rel="noopener">Newest open pull requests</a></noscript>
         Fresh contributions waiting for a first look.
       </vox-link-hub-item>
     </vox-link-hub>
@@ -87,10 +118,15 @@ body_class: home
 
 <section class="section">
   <vox-cta-band heading="Everyone is welcome.">
+    <noscript><h2>Everyone is welcome.</h2></noscript>
     <p>Say hello on Slack, join the monthly sync, or pick a module and send a pull request.</p>
     <div slot="actions">
       <vox-button href="/connect/" variant="brand">Connect with us</vox-button>
       <vox-button href="/sponsoring/" variant="alt">Sponsor Vox Pupuli</vox-button>
+      <noscript>
+        <a class="btn btn-primary" href="/connect/">Connect with us</a>
+        <a class="btn" href="/sponsoring/">Sponsor Vox Pupuli</a>
+      </noscript>
     </div>
   </vox-cta-band>
 </section>

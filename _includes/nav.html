@@ -1,5 +1,10 @@
+{%- comment -%}
+  The <noscript> links stand in for what vox-header and vox-button draw
+  from attributes (the site title link, the button) when scripts are off.
+{%- endcomment -%}
 <vox-header site-title="{{ site.title }}" href="/">
   <img slot="logo" src="{{ '/static/images/8bit-vox.png' | relative_url }}" alt="">
+  <noscript slot="logo"><a class="site-title" href="/">{{ site.title }}</a></noscript>
   {% for link in site.header %}
     {%- comment -%} External links never match page.url, so they are never current. {%- endcomment -%}
     <a href="{{ link.url }}"{% if page.url contains link.url %} aria-current="page"{% endif %}{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %} data-proofer-ignore>{{ link.title }}</a>
@@ -7,4 +12,5 @@
 
   <vox-theme-toggle slot="actions"></vox-theme-toggle>
   <vox-button slot="actions" href="/contributing/" size="sm">Get involved</vox-button>
+  <noscript slot="actions"><a class="btn btn-primary" href="/contributing/">Get involved</a></noscript>
 </vox-header>

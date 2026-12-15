@@ -1,0 +1,194 @@
+/* Loaded only when JavaScript is off, from the <noscript> in
+   _includes/head.html.
+
+   The vox-* elements never upgrade then. They stay plain inline boxes
+   holding whatever was written between their tags, and everything they
+   would have drawn from an attribute (a heading, a link target) is
+   missing. The templates put a <noscript> copy of each of those next to
+   the component; these rules lay the result out as an ordinary page.
+   It is meant to be readable and fully linked, not to match the
+   scripted design. The page stays in the light theme, because the theme
+   is chosen by a script.
+
+   With scripts off, <noscript> is an ordinary element, so it can be
+   used in selectors here. */
+
+/* site.css hides elements that have not upgraded yet, to avoid a flash
+   of unstyled content. Here they never will. */
+:not(:defined) {
+  visibility: visible !important;
+}
+
+/* Controls that do nothing without scripts. Each vox-button and vox-cta
+   has a <noscript> link beside it; a new one needs the same, or it will
+   simply be missing for these visitors. */
+vox-button,
+vox-cta,
+vox-theme-toggle {
+  display: none;
+}
+
+vox-hero,
+vox-stat,
+vox-card,
+vox-record-list,
+vox-record-list-item,
+vox-link-hub,
+vox-link-hub-item,
+vox-cta-band,
+vox-footer-column {
+  display: block;
+}
+
+/* Header ---------------------------------------------------------------- */
+
+/* :not(:defined) only to outrank the loading-state rule in site.css. */
+vox-header:not(:defined) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vox-space-2) var(--vox-space-6);
+  padding: var(--vox-space-3) var(--vox-space-6);
+  border-bottom: 1px solid var(--vox-color-divider);
+}
+
+/* The component sizes the logo; the file itself is 555px square. */
+vox-header img[slot='logo'] {
+  width: 32px;
+  height: 32px;
+}
+
+vox-header a:not(.btn) {
+  color: var(--vox-color-text-1);
+  text-decoration: none;
+}
+
+vox-header a:not(.btn):hover,
+vox-header a[aria-current='page'] {
+  color: var(--vox-color-brand-1);
+}
+
+vox-header .site-title {
+  font-family: var(--vox-font-family-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+vox-header noscript[slot='actions'] {
+  margin-left: auto;
+}
+
+/* The component draws the separators between crumbs. */
+vox-breadcrumbs > * + *::before {
+  content: '/';
+  /* inline-block keeps a link's underline from running under the slash. */
+  display: inline-block;
+  margin-inline: 0.5em;
+  color: var(--vox-color-text-3);
+}
+
+/* Home page ------------------------------------------------------------- */
+
+.home :is(h1, h2, h3) {
+  margin: 0 0 var(--vox-space-3);
+  font-family: var(--vox-font-family-display);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--vox-color-text-1);
+}
+
+.home h1 {
+  max-width: 20ch;
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+.home noscript a:not(.btn) {
+  color: var(--vox-color-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+vox-hero {
+  max-width: 48rem;
+  padding-block: var(--vox-space-8);
+}
+
+.home [slot='actions'] {
+  margin-top: var(--vox-space-4);
+}
+
+vox-stat strong {
+  display: block;
+  font-family: var(--vox-font-family-display);
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--vox-color-accent-1);
+}
+
+vox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--vox-space-6);
+}
+
+vox-card,
+vox-cta-band {
+  padding: var(--vox-space-6);
+  border: 1px solid var(--vox-color-divider);
+  border-radius: var(--vox-radius-lg);
+}
+
+vox-cta-band {
+  border-color: transparent;
+  background-color: var(--vox-color-accent-soft);
+}
+
+vox-record-list-item,
+vox-link-hub-item {
+  padding-block: var(--vox-space-3);
+  border-bottom: 1px solid var(--vox-color-divider);
+}
+
+vox-record-list-item noscript a,
+vox-link-hub-item noscript a {
+  display: block;
+  font-weight: 600;
+}
+
+vox-datum {
+  margin-right: var(--vox-space-4);
+  color: var(--vox-color-text-2);
+  font-size: 14px;
+}
+
+/* Footer ---------------------------------------------------------------- */
+
+vox-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--vox-space-6);
+  padding: var(--vox-space-8) var(--vox-space-6);
+  border-top: 1px solid var(--vox-color-divider);
+}
+
+vox-footer h3 {
+  margin: 0 0 var(--vox-space-2);
+  font-size: 14px;
+  color: var(--vox-color-text-1);
+}
+
+vox-footer-column a {
+  display: block;
+  padding-block: var(--vox-space-1);
+  color: var(--vox-color-text-2);
+  text-decoration: none;
+}
+
+vox-footer-column a:hover {
+  color: var(--vox-color-brand-1);
+  text-decoration: underline;
+}
+
+.footer-legal {
+  grid-column: 1 / -1;
+}

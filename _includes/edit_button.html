@@ -1,1 +1,4 @@
-<vox-button class="edit-button" variant="alt" size="sm" href="https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io/edit/master/{{ page.path }}">Edit <vox-icon name="edit" size="sm"></vox-icon></vox-button>
+{%- assign edit_url = "https://github.com/" | append: site.github_username | append: "/" | append: site.github_username | append: ".github.io/edit/master/" | append: page.path -%}
+<vox-button class="edit-button" variant="alt" size="sm" href="{{ edit_url }}">Edit <vox-icon name="edit" size="sm"></vox-icon></vox-button>
+{%- comment -%} vox-button only becomes a link once scripts run. {%- endcomment -%}
+<noscript><a class="btn edit-button" href="{{ edit_url }}">Edit</a></noscript>

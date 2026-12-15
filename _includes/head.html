@@ -44,11 +44,9 @@
 
     <link rel="stylesheet" href="{{ '/static/css/site.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/static/css/syntax.css' | relative_url }}">
-    <noscript>
-      <!-- Without JavaScript the vox-* elements never upgrade; show their
-           plain content instead of leaving it hidden (see site.css). -->
-      <style>:not(:defined) { visibility: visible !important; }</style>
-    </noscript>
+    <!-- Without JavaScript the vox-* elements never upgrade. This sheet
+         shows their plain content and lays it out as an ordinary page. -->
+    <noscript><link rel="stylesheet" href="{{ '/static/css/noscript.css' | relative_url }}"></noscript>
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
     <link rel="alternate" type="application/atom+xml" href="/feed.xml">
