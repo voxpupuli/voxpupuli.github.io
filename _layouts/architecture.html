@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}
+<header class="page-head">
+  <h1>{{ page.title }}</h1>
   {% include edit_button.html %}
-</h1>
+</header>
 <p>
   <i>Version {{ page.version}}</i><br />
   Published on {{ page.date | date: "%b %-d, %Y" }}{% if page.github_username %} by <a href="https://github.com/{{page.github_username}}">{{ page.github_username }}{% endif %}</a>

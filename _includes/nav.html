@@ -1,46 +1,10 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-  <div class="container">
-  <a class="navbar-brand" href="/"><img class="logo" src="{{site.url}}{{site.baseurl}}/static/images/8bit-vox.png" alt="{{ site.title }}"> {{ site.title }}</a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
+<vox-header site-title="{{ site.title }}" href="/">
+  <img slot="logo" src="{{ '/static/images/8bit-vox.png' | relative_url }}" alt="">
+  {% for link in site.header %}
+    {%- comment -%} External links never match page.url, so they are never current. {%- endcomment -%}
+    <a href="{{ link.url }}"{% if page.url contains link.url %} aria-current="page"{% endif %}{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %} data-proofer-ignore>{{ link.title }}</a>
+  {% endfor %}
 
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav ms-auto">
-      {% for item in site.navigation %}
-        {% if item.entries == nil %}
-          {% assign entries = "" | split: "," | push: item %}
-        {% else %}
-          {% assign entries = item.entries %}
-          <div class="submenu">
-          <span class="nav-header">{{ item.title }}</span>
-          <ul class="nav-menu ms-auto submenu-content">
-        {% endif %}
-
-        {% for link in entries %}
-          {% assign active = nil %}
-          {% if page.url contains link.url %}
-            {% assign active = 'active' %}
-          {% endif %}
-          <li class="nav-item">
-	         <a class="nav-link {{ active }}" href="{{ link.url }}" data-proofer-ignore>{% if link.icon %}<i class="fa {{ link.icon }}"></i> {% endif %}{{ link.title }}</a>
-          </li>
-        {% endfor %}
-
-        {% if item.entries != nil %}
-          </ul>
-          </div>
-        {% endif %}
-      {% endfor %}
-    </ul>
-  </div>
-  </div>
-</nav>
-
-<div class="container pt-3">
-  {% include breadcrumbs.html %}
-</div>
-
-{% if page.subsection %}
-{% include subsection.html %}
-{% endif %}
+  <vox-theme-toggle slot="actions"></vox-theme-toggle>
+  <vox-button slot="actions" href="/contributing/" size="sm">Get involved</vox-button>
+</vox-header>

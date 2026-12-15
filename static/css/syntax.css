@@ -1,77 +1,73 @@
+/* Rouge syntax highlighting, mapped onto the VoxBlocks --vox-code-*
+   tokens so code is readable in both the light and the dark theme. The
+   previous hand-picked hex colors assumed a white page. Rouge's class
+   names are the Pygments short tokens:
+   https://github.com/rouge-ruby/rouge/wiki/List-of-tokens */
+
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
-.highlight, .highlight .w {
-  color: #303030;
+
+.highlight,
+.highlight .w {
+  color: var(--vox-color-text-1);
 }
-.highlight .err {
-  color: #151515;
-  background-color: #ac4142;
+
+/* Comments */
+.highlight .c, .highlight .cd, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .ch {
+  color: var(--vox-code-comment);
+  font-style: italic;
 }
-.highlight .c, .highlight .cd, .highlight .cm, .highlight .c1, .highlight .cs {
-  color: #505050;
+
+/* Keywords and preprocessor directives */
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv,
+.highlight .kc, .highlight .kt, .highlight .kd, .highlight .cp, .highlight .ow {
+  color: var(--vox-code-keyword);
 }
-.highlight .cp {
-  color: #f4bf75;
+
+/* Strings */
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .s2,
+.highlight .sh, .highlight .sx, .highlight .s1, .highlight .sr, .highlight .ss,
+.highlight .si, .highlight .se {
+  color: var(--vox-code-string);
 }
+
+/* Numbers */
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il,
+.highlight .mo, .highlight .mb, .highlight .mx {
+  color: var(--vox-code-number);
+}
+
+/* Functions, classes, namespaces, constants */
+.highlight .nf, .highlight .nb, .highlight .nc, .highlight .nn, .highlight .no, .highlight .ne {
+  color: var(--vox-code-function);
+}
+
+/* Attributes and variables */
+.highlight .na, .highlight .nv, .highlight .vi, .highlight .vg, .highlight .vc {
+  color: var(--vox-code-property);
+}
+
+/* Markup tags */
 .highlight .nt {
-  color: #f4bf75;
+  color: var(--vox-code-tag);
 }
-.highlight .o, .highlight .ow {
-  color: #d0d0d0;
+
+/* Operators and punctuation stay the text color, slightly muted */
+.highlight .o, .highlight .p, .highlight .pi {
+  color: var(--vox-color-text-2);
 }
-.highlight .p, .highlight .pi {
-  color: #d0d0d0;
-}
+
+/* Diffs */
 .highlight .gi {
-  color: #90a959;
+  color: var(--vox-color-tip-1);
 }
-.highlight .gd {
-  color: #ac4142;
+
+.highlight .gd,
+.highlight .err {
+  color: var(--vox-color-danger-1);
 }
+
 .highlight .gh {
-  color: #6a9fb5;
-  background-color: #151515;
+  color: var(--vox-code-function);
   font-weight: bold;
-}
-.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
-  color: #aa759f;
-}
-.highlight .kc {
-  color: #d28445;
-}
-.highlight .kt {
-  color: #d28445;
-}
-.highlight .kd {
-  color: #d28445;
-}
-.highlight .s, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
-  color: #90a959;
-}
-.highlight .sr {
-  color: #75b5aa;
-}
-.highlight .si {
-  color: #8f5536;
-}
-.highlight .se {
-  color: #8f5536;
-}
-.highlight .nn {
-  color: #f4bf75;
-}
-.highlight .nc {
-  color: #f4bf75;
-}
-.highlight .no {
-  color: #f4bf75;
-}
-.highlight .na {
-  color: #6a9fb5;
-}
-.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mb, .highlight .mx {
-  color: #90a959;
-}
-.highlight .ss {
-  color: #90a959;
 }

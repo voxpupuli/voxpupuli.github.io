@@ -1,18 +1,18 @@
-<div id="footer">
-  <div class="container">
-    <div class="navbar navbar-expand">
-      <ul class="navbar-nav ms-auto">
-        {% for link in site.footer %}
-          {% assign active = nil %}
-          {% if page.url contains link.url %}
-            {% assign active = 'active' %}
-          {% endif %}
-
-          <li class="nav-item">
-           <a class="nav-link {{ active }}" href="{{ link.url }}" data-proofer-ignore>{% if link.icon %}<i class="fa {{ link.icon }}"></i> {% endif %}{{ link.title }}</a>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-  </div>
-</div>
+<vox-footer>
+  {% for group in site.navigation %}
+  <vox-footer-column heading="{{ group.title }}">
+    {% for link in group.entries %}
+      {% if link.url contains '://' %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener" data-proofer-ignore>{{ link.title }} <vox-icon name="external-link" size="sm" label="(opens in a new tab)"></vox-icon></a>
+      {% else %}
+      <a href="{{ link.url }}"{% if page.url contains link.url %} aria-current="page"{% endif %} data-proofer-ignore>{{ link.title }}</a>
+      {% endif %}
+    {% endfor %}
+  </vox-footer-column>
+  {% endfor %}
+  <p slot="bottom" class="footer-legal">
+    {% for link in site.footer %}
+    <a href="{{ link.url }}" data-proofer-ignore>{{ link.title }}</a>
+    {% endfor %}
+  </p>
+</vox-footer>

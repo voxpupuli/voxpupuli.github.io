@@ -7,16 +7,23 @@
 
     {% include nav.html %}
 
-    <section class="content">
-      <div class="container py-3">
-        {{ content }}
-      </div>
-    </section>
+    {% comment %}
+      Pages are long-form Markdown by default and get the "prose" styles.
+      A page built from vox-* components (the home page) sets
+      `body_class` in its front matter to opt out.
+    {% endcomment %}
+    <main class="vox-container site-main {{ page.body_class | default: 'prose' }}">
+      {% unless page.url == '/' %}
+        {% include breadcrumbs.html %}
+      {% endunless %}
+      {% if page.subsection %}
+        {% include subsection.html %}
+      {% endif %}
 
+      {{ content }}
+    </main>
 
     {% include footer.html %}
   </body>
-
-  {% include scripts.html %}
 
 </html>

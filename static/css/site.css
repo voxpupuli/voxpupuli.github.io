@@ -1,39 +1,551 @@
-.logo {
-  max-width: 32px;
-  display: inline-block!important;
+/* Site styles, layered on VoxBlocks (loaded in _includes/head.html).
+   Build on the --vox-* custom properties rather than hardcoding colors
+   or spacing, so both themes keep working.
+
+   1. Theme        the Vox Pupuli retune of the VoxBlocks tokens
+   2. Page shell   loading state, main column, breadcrumbs, footer
+   3. Home page    sections built from vox-* components
+   4. Prose        long-form Markdown: posts, docs, pages
+   5. Legacy       the Bootstrap classes existing content still uses
+   6. One-offs     rules for individual pages */
+
+/* 1. Theme ------------------------------------------------------------ */
+
+/* VoxBlocks splits color into "brand" (anything you can act on: links,
+   buttons, focus) and "accent" (decorative identity: hero eyebrows, stat
+   values, the call-to-action band). The brand teal is kept, so links and
+   buttons behave exactly as they do on openvoxproject.org. Only the
+   accent moves, from cobalt to the orange of the Vox Pupuli fox
+   (#ec8622 in static/images/8bit-vox.png).
+
+   The logo orange itself is too light to read as text on a light page,
+   so accent-1 is a darker rust in the light theme (5.6:1 on the page
+   background, 5.0:1 on the accent-soft band) and the logo's lighter
+   orange in the dark theme (10:1).
+
+   Delete this block to fall back to stock VoxBlocks. */
+:root {
+  --vox-color-accent-1: #a34a05;
+  --vox-color-accent-2: #863c04;
+  --vox-color-accent-3: #ec8622;
+  --vox-color-accent-soft: rgba(236, 134, 34, 0.14);
+
+  /* VoxBlocks points "info" at the accent. With an orange accent that
+     would make info callouts look like warnings, so pin info to the
+     cobalt it has upstream. */
+  --vox-color-info-1: #2647a1;
+  --vox-color-info-soft: rgba(62, 102, 210, 0.12);
 }
 
-.voxpupuli-intro {
-  background: url('/static/images/blue-skies.jpg');
-  background-size: cover;
-  background-position: 50%;
+[data-vox-theme='dark'] {
+  --vox-color-accent-1: #fdb159;
+  --vox-color-accent-2: #fdcd92;
+  --vox-color-accent-3: #ec8622;
+  --vox-color-accent-soft: rgba(253, 177, 89, 0.16);
+
+  --vox-color-info-1: #a7b7e4;
+  --vox-color-info-soft: rgba(167, 183, 228, 0.16);
 }
 
-.voxpupuli-intro .row h1 {
-  text-align: center;
+/* 2. Page shell ------------------------------------------------------- */
+
+/* Match the canvas to the theme before the body paints, so the first
+   frame is not a white flash in dark mode. */
+html {
+  background-color: var(--vox-color-bg);
 }
 
-/* keep the long heading from disrupting flow if it wraps at narrow widths */
-.voxpupuli-intro .row .panel-heading {
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* Custom elements are plain unknown tags until the VoxBlocks module has
+   loaded, and their slotted content would show unstyled for a moment.
+   Hide anything not yet defined; `visibility` (not `display`) so the
+   page does not jump more than it must once they upgrade. A <noscript>
+   rule in head.html undoes this when scripts are off. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Reserve the header's height so the content below does not shift down
+   when it upgrades. */
+vox-header:not(:defined) {
+  display: block;
+  min-height: 65px;
+}
+
+.site-main {
+  padding-block: var(--vox-space-6) calc(var(--vox-space-8) * 2);
+  /* Without this a wide table or code block inside the centered column
+     makes the whole page scroll sideways on a phone. */
+  min-width: 0;
+}
+
+.site-breadcrumbs {
+  display: block;
+  margin-bottom: var(--vox-space-6);
+}
+
+/* The logo is pixel art. Scaling it down with the default smoothing
+   blurs the outline into grey mush; nearest-neighbour keeps it crisp. */
+vox-header img[slot='logo'] {
+  image-rendering: pixelated;
+}
+
+/* Links in the footer's bottom slot are light DOM, so the component's
+   own styles cannot reach them. */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vox-space-2) var(--vox-space-6);
+  margin: 0;
+}
+
+.footer-legal a {
+  color: var(--vox-color-text-2);
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: var(--vox-color-brand-1);
+  text-decoration: underline;
+}
+
+vox-footer-column vox-icon {
+  vertical-align: -2px;
+}
+
+/* 3. Home page -------------------------------------------------------- */
+
+.section {
+  padding-block: var(--vox-space-8);
+}
+
+.section-heading {
+  margin: 0 0 var(--vox-space-4);
+  font-family: var(--vox-font-family-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--vox-color-text-1);
+}
+
+.section-more {
+  margin: var(--vox-space-4) 0 0;
+}
+
+.home-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vox-space-6) calc(var(--vox-space-8) * 2);
+  padding-block: var(--vox-space-4) var(--vox-space-6);
+  border-bottom: 1px solid var(--vox-color-divider);
+}
+
+.home-split {
+  display: grid;
+  /* Posts get the wider column; the two stack once either would be
+     narrower than 20rem. */
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: var(--vox-space-8);
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .home-split {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+vox-card [slot='icon'] {
+  color: var(--vox-color-accent-1);
+}
+
+/* Card bodies hold more than one paragraph here; keep the first and
+   last flush with the card's own padding. */
+vox-card p {
+  margin: 0;
+}
+
+vox-card p + p {
+  margin-top: var(--vox-space-3);
+}
+
+/* 4. Prose ------------------------------------------------------------ */
+
+.prose {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--vox-color-text-1);
+}
+
+/* Running text and code keep a readable measure (code scrolls inside
+   its own box). Tables, images and card grids are left out on purpose:
+   they need the full column. */
+.prose :where(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, pre, div.highlighter-rouge) {
+  max-width: 48rem;
+}
+
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  margin: var(--vox-space-8) 0 var(--vox-space-3);
+  line-height: 1.25;
+  color: var(--vox-color-text-1);
+  /* Long unbroken titles (class names, URLs) would otherwise overflow
+     on a phone. */
+  overflow-wrap: anywhere;
+}
+
+.prose :where(h1, h2) {
+  font-family: var(--vox-font-family-display);
+  font-weight: 600;
+}
+
+.prose h1 {
+  margin-top: 0;
+  font-size: clamp(30px, 4vw, 40px);
+}
+
+.prose h2 {
+  font-size: 28px;
+  padding-bottom: var(--vox-space-2);
+  border-bottom: 1px solid var(--vox-color-divider);
+}
+
+.prose h3 {
+  font-size: 21px;
+}
+
+.prose h4 {
+  font-size: 18px;
+}
+
+.prose :where(h5, h6) {
+  font-size: 16px;
+}
+
+.prose :where(p, ul, ol, dl, blockquote, table, pre) {
+  margin-block: 0 var(--vox-space-4);
+}
+
+.prose :where(ul, ol) {
+  padding-inline-start: var(--vox-space-6);
+}
+
+.prose li + li {
+  margin-top: var(--vox-space-1);
+}
+
+/* :where keeps specificity at zero so links that are really buttons or
+   cards (the legacy .btn, vox-* components) can restyle themselves. */
+.prose :where(a) {
+  color: var(--vox-color-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose :where(a:hover) {
+  text-decoration-thickness: 2px;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose hr {
+  margin-block: var(--vox-space-8);
+  border: 0;
+  border-top: 1px solid var(--vox-color-divider);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding: var(--vox-space-1) var(--vox-space-4);
+  border-inline-start: 4px solid var(--vox-color-accent-3);
+  color: var(--vox-color-text-2);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose :where(code, kbd, samp) {
+  font-family: var(--vox-font-family-mono);
+  font-size: 0.875em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: var(--vox-radius-sm);
+  background-color: var(--vox-color-bg-soft);
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  padding: var(--vox-space-4);
+  border: 1px solid var(--vox-color-divider);
+  border-radius: var(--vox-radius-md);
+  background-color: var(--vox-color-bg-elv);
+  line-height: 1.55;
+  /* Code scrolls inside its own box instead of widening the page. */
+  overflow-x: auto;
+}
+
+/* Rouge wraps each block as div.highlighter-rouge > div.highlight > pre.
+   Only the innermost box should carry the margin. */
+.prose div.highlighter-rouge {
+  margin-bottom: var(--vox-space-4);
+}
+
+.prose div.highlighter-rouge pre {
+  margin: 0;
+}
+
+.prose table {
+  border-collapse: collapse;
+  /* A table wider than the column scrolls on its own. `display: block`
+     is what lets overflow apply to a table at all. */
+  display: block;
+  max-width: 100%;
+  width: max-content;
+  overflow-x: auto;
+}
+
+.prose :where(th, td) {
+  padding: var(--vox-space-2) var(--vox-space-3);
+  border-bottom: 1px solid var(--vox-color-divider);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--vox-color-border);
+}
+
+/* Title row of a page or post: heading on the left, edit button on the
+   right, wrapping under the title when there is no room. */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--vox-space-2) var(--vox-space-4);
+  margin-bottom: var(--vox-space-4);
+  /* Same measure as the text below, so the button lines up with the
+     edge of the column instead of drifting to the far side of a wide
+     screen. */
+  max-width: 48rem;
+}
+
+.page-head h1 {
+  margin: 0;
+  /* Let the title shrink and wrap rather than pushing the button off
+     the row. */
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.prose .article-meta {
+  padding-bottom: var(--vox-space-3);
+  border-bottom: 1px solid var(--vox-color-divider);
+  font-size: 14px;
+  color: var(--vox-color-text-2);
+  max-width: none;
+}
+
+/* Blog index */
+.prose .post-year {
+  margin-top: var(--vox-space-8);
+}
+
+.post-summary {
+  padding-block: var(--vox-space-3);
+  border-bottom: 1px solid var(--vox-color-divider);
+}
+
+.prose .post-summary h3 {
+  margin: 0 0 var(--vox-space-1);
+  font-size: 18px;
+}
+
+.prose .post-summary p {
+  margin: 0;
+  color: var(--vox-color-text-2);
+}
+
+/* 5. Legacy ----------------------------------------------------------- */
+
+/* The site used Bootstrap 5 until the VoxBlocks refresh, and posts, docs
+   and a few pages still carry its class names. These rules restyle the
+   ones actually in use with VoxBlocks tokens, so that content keeps its
+   meaning without loading Bootstrap. New content should use vox-*
+   components (vox-callout, vox-badge, vox-card, vox-grid) instead, and
+   a rule here can go once nothing references it. */
+
+.alert {
+  margin-bottom: var(--vox-space-4);
+  padding: var(--vox-space-3) var(--vox-space-4);
+  border-inline-start: 4px solid var(--vox-color-info-1);
+  border-radius: var(--vox-radius-md);
+  background-color: var(--vox-color-info-soft);
+}
+
+.alert > :last-child {
+  margin-bottom: 0;
+}
+
+.alert-success {
+  border-color: var(--vox-color-tip-1);
+  background-color: var(--vox-color-tip-soft);
+}
+
+.alert-warning {
+  border-color: var(--vox-color-warning-1);
+  background-color: var(--vox-color-warning-soft);
+}
+
+.alert-danger {
+  border-color: var(--vox-color-danger-1);
+  background-color: var(--vox-color-danger-soft);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border-radius: var(--vox-radius-full);
+  background-color: var(--vox-color-bg-soft);
+  color: var(--vox-color-text-1);
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
-.panel-body .github-stat {
-  font-size: 1.25em;
-  line-height: 1.4em;
+/* .bg-dark is only ever used on badges here. It becomes the neutral
+   pill above rather than a hardcoded near-black, which would vanish
+   against the dark theme's page. */
+.badge.bg-dark,
+.badge.text-white {
+  color: var(--vox-color-text-1);
 }
 
-.content .article-meta {
-  font-size: smaller;
-  font-style: italic;
-  border-bottom: 1px solid #d3d3d3;
+.card {
+  display: flex;
+  flex-direction: column;
+  margin-block: var(--vox-space-4);
+  border: 1px solid var(--vox-color-divider);
+  border-radius: var(--vox-radius-lg);
+  background-color: var(--vox-color-bg-elv);
+  overflow: hidden;
 }
+
+.card-header {
+  padding: var(--vox-space-3) var(--vox-space-4);
+  border-bottom: 1px solid var(--vox-color-divider);
+  background-color: var(--vox-color-bg-soft);
+  font-weight: 600;
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: var(--vox-space-4);
+}
+
+.card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.prose .card-title {
+  margin: 0 0 var(--vox-space-2);
+  font-size: 18px;
+}
+
+/* Sponsor logos are drawn for a white page, many with transparent
+   backgrounds and dark lettering. Keep a white tile behind them in both
+   themes so they stay legible in dark mode. */
+.card-img-top {
+  display: block;
+  width: 100%;
+  height: 170px;
+  padding: var(--vox-space-4);
+  box-sizing: border-box;
+  object-fit: contain;
+  background-color: #fff;
+}
+
+.btn {
+  display: inline-block;
+  padding: var(--vox-space-2) var(--vox-space-4);
+  border: 1px solid var(--vox-color-brand-3);
+  border-radius: var(--vox-radius-md);
+  color: var(--vox-color-brand-1);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--vox-color-brand-3);
+  color: var(--vox-color-text-inverse);
+}
+
+.btn:hover {
+  background-color: var(--vox-color-brand-2);
+  border-color: var(--vox-color-brand-2);
+  color: var(--vox-color-text-inverse);
+}
+
+/* Bootstrap's 12-column rows, reduced to what the content needs: a
+   wrapping grid whose columns share the row and stack when narrow. */
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: var(--vox-space-4);
+  margin-block: var(--vox-space-4);
+}
+
+.row > * {
+  min-width: 0;
+}
+
+.row .card {
+  margin-block: 0;
+  height: 100%;
+}
+
+.d-flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.align-items-stretch { align-items: stretch; }
+.justify-content-center { justify-content: center; }
+.gap-2 { gap: var(--vox-space-2); }
+.mt-auto { margin-top: auto; }
+.mx-auto { margin-inline: auto; }
+.h-100 { height: 100%; }
+.w-25 { width: 25%; }
+.w-33 { width: 33%; }
+.w-50 { width: 50%; }
+.fw-semibold { font-weight: 600; }
+.fst-italic { font-style: italic; }
+.text-center { text-align: center; }
+
+.table-striped tbody tr:nth-child(odd) {
+  background-color: var(--vox-color-bg-soft);
+}
+
+.table-borderless :where(th, td) {
+  border: 0;
+}
+
+.table-sm :where(th, td) {
+  padding: var(--vox-space-1) var(--vox-space-2);
+}
+
+/* 6. One-offs --------------------------------------------------------- */
+
 /* minimal styling for the docs index page listing */
 ul.docs-index {
   list-style-type: none;
   padding-left: 0;
+  max-width: none;
 }
 
 ul.docs-index h3 {
@@ -41,95 +553,29 @@ ul.docs-index h3 {
 }
 
 ul.docs-index li {
-  border: 1px solid #eee;
-  border-radius: 2px;
-  padding: 0.5em;
+  border: 1px solid var(--vox-color-divider);
+  border-radius: var(--vox-radius-md);
+  padding: var(--vox-space-3);
 }
+
 ul.docs-index li:hover {
-  border: 1px solid #ccc;
-  background-color: #fefefe;
+  border-color: var(--vox-color-border);
+  background-color: var(--vox-color-bg-elv);
 }
 
-/* make the breadcrumb position match the right nav list, but pinned to the bottom */
-.navbar-left {
-  clear: left;
-  padding-top: 30px;
-}
-
-.support-premier .card,
-.support-premier .card .btn {
-
-}
 .support-standard .card,
-.support-standard .card .btn  {
+.support-standard .card .btn {
   font-size: small;
 }
 
-/* The unstyled list actually looks better on mobile. This width matches the
-   `navbar-expand-lg` parent class. If you change that, then change this to match.
-    See https://getbootstrap.com/docs/5.0/layout/breakpoints/#available-breakpoints
- */
-@media (min-width: 991.98px) {
-  .navbar .submenu {
-    position: relative;
-    display: inline-block;
-    min-width: 8em;
-  }
-    .navbar .submenu .nav-header {
-      display: inline-block;
-      padding: 0.5em;
-    }
-    .navbar .submenu .submenu-content {
-      display: none;
-      position: absolute;
-      z-index: 100;
-      background-color: #3d8bfd;
-      min-width: 15em;
-      padding-left: 0.25em;
-      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    }
-    .navbar .submenu .submenu-content li {
-      list-style-type: none;
-    }
-    .navbar .submenu .submenu-content li i {
-      min-width: 1.25em;
-    }
-    .navbar .submenu:hover .submenu-content {
-      display: block;
-    }
-    .navbar .submenu:hover .nav-header {
-      background-color: #3d8bfd;
-    }
-}
-
+/* Mermaid draws dark lines and text, so its canvas stays white in both
+   themes. */
 div.mermaid {
-  border: 1px solid #aaa;
+  border: 1px solid var(--vox-color-divider);
   background-color: white;
-  border-radius: 3px;
+  border-radius: var(--vox-radius-md);
   padding: 1em;
   margin: 1em;
-  box-shadow: 2px 2px 4px #ccc;
-}
-
-body {
-  background-color: #f5f5f5;
-}
-ol.breadcrumb {
-  padding: 0;
-}
-section.content {
-  background-color: #eee;
-}
-#footer {
-  padding-top: 1em;
-  margin-top: 1em;
-  font-size: small;
-}
-.row {
-  margin: 1em 0;
-}
-.card {
-  margin: 1em 0;
 }
 
 .callout {
@@ -137,13 +583,9 @@ section.content {
   float: right;
   font-style: italic;
 }
+
 .callout img {
   width: 100%;
-}
-
-blockquote {
-  border-left: 4px solid #c1c1c1;
-  padding-left: .5em;
 }
 
 .overlaytable {
@@ -155,20 +597,4 @@ blockquote {
   border-spacing: 0.25em 0;
   border-collapse: separate;
   border-radius: 1em;
-}
-
-/* bootstrap customizations */
-.w-33 {
-    width: 33%!important;
-}
-
-/* match <p> styling */
-table {
-  margin-bottom: 1rem;
-}
-
-div.highlighter-rouge {
-    background-color: white;
-    padding: 1em;
-    text-wrap: wrap;
 }

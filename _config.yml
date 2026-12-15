@@ -31,60 +31,65 @@ defaults:
       values:
         status: current
 
-# See https://fontawesome.com/search for the icon syntax
+# Top bar. Keep this short enough to fit on one row beside the logo:
+# vox-header moves the links behind a menu button when they do not fit.
+# Everything else belongs in the footer columns under `navigation`.
+header:
+  - title: Projects
+    url: /projects/
+  - title: Documentation
+    url: /docs/
+  - title: Blog
+    url: /blog/
+  - title: Connect
+    url: /connect/
+  - title: VoxConf
+    url: /voxconf/
+  - title: Sponsoring
+    url: /sponsoring/
+  - title: OpenVox
+    url: https://openvoxproject.org
+
+# Footer columns, one per group.
 navigation:
   - title: About
     entries:
       - title: Leadership
         url: /elections/
-        icon: fas fa-people-group
       - title: Security
         url: /security/
-        icon: fas fa-shield-halved
+      - title: Code of Conduct
+        url: /coc/
+      - title: Sponsoring
+        url: /sponsoring/
   - title: Projects
     entries:
       - title: Projects Overview
         url: /projects/
-        icon: fas fa-signs-post
       - title: OpenVox
         url: https://openvoxproject.org
-        icon: fas fa-meteor
       - title: Plugins
         url: /plugins/
-        icon: fas fa-puzzle-piece
+      - title: Documentation
+        url: /docs/
       - title: How to contribute
         url: /contributing/
-        icon: fas fa-screwdriver-wrench
       - title: GitHub
         url: https://github.com/voxpupuli
-        icon: fab fa-github
   - title: Connect
     entries:
       - title: Blog
         url: /blog/
-        icon: fas fa-newspaper
       - title: Slack
         url: https://short.voxpupu.li/puppetcommunity_slack_signup
-        icon: fab fa-slack
       - title: Other Channels
         url: /connect/
-        icon: fas fa-comments
       - title: VoxConf
         url: /voxconf/
-        icon: fas fa-person-chalkboard
       - title: Map of Contributors # note that this is served via another application
         url: /map/                 # and will not exist when previewing the site locally
-        icon: fas fa-globe
-      - title: Code of Conduct
-        url: /coc/
-        icon: fas fa-users
-  - title: Documentation
-    url: /docs/
-    icon: fas fa-book
-  - title: Sponsoring
-    url: /sponsoring/
-    icon: fas fa-money-bill-wave
 
+# Legal line at the bottom of the footer.
 footer:
   - title: Privacy Policy
     url: /privacy-policy/

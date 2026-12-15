@@ -1,7 +1,6 @@
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width initial-scale=1" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
     <meta name="description" content="{{ site.description }}">
@@ -9,15 +8,46 @@
     {% include ogp.html %}
     {% include twitter.html %}
 
-    <link rel="shortcut icon" href="{{site.url}}{{site.baseurl}}/favicon.ico" type="image/x-icon">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
 
+    <!-- Set the theme before any stylesheet applies, so a visitor who
+         prefers (or has chosen) dark does not get a flash of the light
+         page. vox-theme-toggle reads and writes the same attribute and
+         localStorage key. -->
+    <script>
+      (function () {
+        var stored = localStorage.getItem('vox-theme');
+        var theme =
+          stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-vox-theme', theme);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;1,500&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- VoxBlocks (https://github.com/OpenVoxProject/voxblocks), the web
+         component library openvoxproject.org is built on. This is its CDN
+         bundle with Lit included, so the site needs no Node build step.
+         Bump the version and both integrity hashes together. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@openvoxproject/voxblocks@1.1.0/dist/cdn/voxblocks.css" integrity="sha384-h9Mf8pIe+XKOndGXcMrqWHaeDgrvpMN2jnVrCCaxHh79HM/hvVG+jbUyko7tiBLw" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@openvoxproject/voxblocks@1.1.0/dist/cdn/voxblocks.js" integrity="sha384-V8b14HNCqaSdRRyqxqlNt6I0HGhsSH2Gq3dr4isXJsC23sIFvRwMvK54pjpFKvP6" crossorigin="anonymous"></script>
+
+    <!-- Still used by icons inside page content (the monthly sync heading,
+         the security advisories RSS link). The header and footer no longer
+         need it. -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/fontawesome.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/solid.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/brands.min.css">
 
-    <link rel="stylesheet" href="{{site.url}}{{site.baseurl}}/static/css/site.css">
-    <link rel="stylesheet" href="{{site.url}}{{site.baseurl}}/static/css/syntax.css">
+    <link rel="stylesheet" href="{{ '/static/css/site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/static/css/syntax.css' | relative_url }}">
+    <noscript>
+      <!-- Without JavaScript the vox-* elements never upgrade; show their
+           plain content instead of leaving it hidden (see site.css). -->
+      <style>:not(:defined) { visibility: visible !important; }</style>
+    </noscript>
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
     <link rel="alternate" type="application/atom+xml" href="/feed.xml">
