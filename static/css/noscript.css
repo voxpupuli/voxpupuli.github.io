@@ -28,7 +28,6 @@ vox-theme-toggle {
   display: none;
 }
 
-vox-hero,
 vox-stat,
 vox-card,
 vox-record-list,
@@ -89,7 +88,7 @@ vox-breadcrumbs > * + *::before {
 
 /* Home page ------------------------------------------------------------- */
 
-.home :is(h1, h2, h3) {
+.home :is(h2, h3) {
   margin: 0 0 var(--vox-space-3);
   font-family: var(--vox-font-family-display);
   font-weight: 600;
@@ -97,20 +96,10 @@ vox-breadcrumbs > * + *::before {
   color: var(--vox-color-text-1);
 }
 
-.home h1 {
-  max-width: 20ch;
-  font-size: clamp(32px, 5vw, 52px);
-}
-
 .home noscript a:not(.btn) {
   color: var(--vox-color-brand-1);
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-vox-hero {
-  max-width: 48rem;
-  padding-block: var(--vox-space-8);
 }
 
 .home [slot='actions'] {

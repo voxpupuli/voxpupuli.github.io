@@ -131,6 +131,79 @@ vox-footer-column vox-icon {
   margin: var(--vox-space-4) 0 0;
 }
 
+/* The hero: the words beside the photo of the Voxes on a wide screen,
+   the photo above the words on a narrow one. It is plain markup rather
+   than <vox-hero>, which has no slot for a picture, and it borrows that
+   component's eyebrow and lead styles so it sits with the rest. */
+.home-hero {
+  display: grid;
+  gap: var(--vox-space-6) var(--vox-space-8);
+  align-items: center;
+  padding-bottom: var(--vox-space-8);
+  border-bottom: 1px solid var(--vox-color-divider);
+}
+
+.home-hero-photo {
+  display: block;
+  /* First on a narrow screen, although it comes second in the markup so
+     that the heading is read out before the picture is described. */
+  order: -1;
+  width: 100%;
+  height: auto;
+  /* On a tablet the single column is wide enough for the photo to push
+     the heading off the first screen at its natural height. Crop it to
+     a band instead; the faces are in the middle of the frame. */
+  max-height: 22rem;
+  object-fit: cover;
+  border-radius: var(--vox-radius-lg);
+}
+
+@media (min-width: 56rem) {
+  .home-hero {
+    /* The photo gets the wider share: it is the point of the hero. */
+    grid-template-columns: 5fr 6fr;
+    padding-block: var(--vox-space-6) calc(var(--vox-space-8) + var(--vox-space-4));
+  }
+
+  .home-hero-photo {
+    order: 0;
+    max-height: none;
+  }
+}
+
+.home-hero-eyebrow {
+  margin: 0 0 var(--vox-space-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--vox-color-accent-1);
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-family: var(--vox-font-family-display);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--vox-color-text-1);
+  text-wrap: balance;
+}
+
+.home-hero-lead {
+  margin: var(--vox-space-4) 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--vox-color-text-2);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vox-space-3);
+  margin-top: var(--vox-space-6);
+}
+
 .home-stats {
   display: flex;
   flex-wrap: wrap;
