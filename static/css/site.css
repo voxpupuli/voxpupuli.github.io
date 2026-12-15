@@ -64,11 +64,14 @@ html {
   visibility: hidden;
 }
 
-/* Reserve the header's height so the content below does not shift down
-   when it upgrades. */
+/* Hold the header at its final height until it upgrades, so the content
+   below does not move. A fixed height and a clip, not a minimum: until
+   the component sizes it the logo is its full 555px, and on a phone the
+   links wrap onto several lines. */
 vox-header:not(:defined) {
   display: block;
-  min-height: 65px;
+  height: 65px;
+  overflow: hidden;
 }
 
 .site-main {

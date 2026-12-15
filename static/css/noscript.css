@@ -44,6 +44,9 @@ vox-footer-column {
 /* :not(:defined) only to outrank the loading-state rule in site.css. */
 vox-header:not(:defined) {
   display: flex;
+  /* Undo the loading-state clip: this header is the real one. */
+  height: auto;
+  overflow: visible;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--vox-space-2) var(--vox-space-6);
