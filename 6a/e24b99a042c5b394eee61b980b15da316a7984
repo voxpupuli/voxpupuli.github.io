@@ -1,0 +1,22 @@
+_posts/2026-12-28-vx-cadno-1.0.0-beta2.md
+  s_6905f1aca284d4::t_5a990ff5f882bf 104,110
+  s_6905f1aca284d4::t_86af20d339755a 105
+  s_6905f1aca284d4::t_916e05d83f1f9a 14,16,18,20-22,24,28,32,34,51,53,57,83-87,96,98,106,114-116,122
+  s_6905f1aca284d4::t_6fd1bdf7152399 9,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ae24b99a042c5b394eee61b980b15da316a7984",
+  "prompts": {},
+  "sessions": {
+    "s_6905f1aca284d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b8783a9-7403-42a6-9f24-cc83a56a4ea1",
+        "model": "unknown"
+      },
+      "human_author": "Trevor Vaughan <peiriannydd@gmail.com>"
+    }
+  }
+}
